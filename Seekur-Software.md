@@ -144,11 +144,20 @@ Antes de executar o nó da PTZ é necessário configurar o v4l2 para o formato N
 
 **Descrição**: publica as imagens da camera PTZ em um tópico do tipo sensor_msgs/Image. As imagens podem ser visualizadas na janela que se abre ao executar o nó ou através do RVIZ.
 
+Para controlar a camera PTZ pelo ROS, deve-se primeiramente iniciar o RosAria:
+
+```sh
+   $ rosrun rosaria RosAria
+```
+
+Depois deve-se iniciar o nó de interface Aria:
+
+
 ```sh
    $ rosrun pan_tilt_zoom pan_tilt_zoom_node
 ```
 
-**Descrição**: Este nó utiliza a interface ARIA para enviar comandos de pan, tilt e zoom para a camera PTZ. Ao executá-lo deve se escolher as opções de câmera modelo RVISION e porta ttyS3.
+**Descrição**: Este nó utiliza a interface ARIA para enviar comandos de pan, tilt e zoom para a camera PTZ. Ao executá-lo deve se escolher as opções de câmera modelo RVISION e porta ttyS3. O node se subscreve no tópico do RosAria '/RosAria/ptz_goal' e quando uma mensagem chega ao tópico, ele chama um callback que manda o comando direto para o Aria, controlando a PTZ.
 
 
 ## CAMERA STEREO (MOBILE_RANGER)
