@@ -172,6 +172,8 @@ Depois deve-se iniciar o nó de interface Aria:
 ### TODO:
 Entender como o arquivo _~/catkin_ws/src/CAMERA_PTZ/pan_tilt_zoom/src/ArCameraMode.cpp_ manda o comando do tópico _/RosAria/ptz_goal_ para o ARIA.
 
+_/usr/local/Aria/src/ArModes.cpp_ Arquivo de configuração geral, onde configura o tipo e a porta da camera, ler.
+
 
 ## CAMERA STEREO (MOBILE_RANGER)
 
