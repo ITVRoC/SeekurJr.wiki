@@ -167,13 +167,7 @@ Depois deve-se iniciar o nó de interface Aria:
    $ rosrun pan_tilt_zoom ptz_com4
 ```
 
-**Descrição**: Este nó utiliza a interface ARIA para enviar comandos de pan, tilt e zoom para a camera PTZ. Ao executá-lo deve se escolher as opções de câmera modelo RVISION e porta ttyS3. O node se subscreve no tópico do RosAria '/RosAria/ptz_goal' e quando uma mensagem chega ao tópico, ele chama um callback que manda o comando direto para o Aria, controlando a PTZ.
-
-### TODO:
-Entender como o arquivo _~/catkin_ws/src/CAMERA_PTZ/pan_tilt_zoom/src/ArCameraMode.cpp_ manda o comando do tópico _/RosAria/ptz_goal_ para o ARIA.
-
-_/usr/local/Aria/src/ArModes.cpp_ Arquivo de configuração geral, onde configura o tipo e a porta da camera, ler.
-
+**Descrição**: Este nó utiliza a interface ARIA para enviar comandos de pan, tilt e zoom para a camera. O node se subscreve no tópico do RosAria '/RosAria/ptz_goal' e quando uma mensagem chega ao tópico, ele chama um callback que manda o comando direto para o Aria, controlando a PTZ.
 
 ## CAMERA STEREO (MOBILE_RANGER)
 
