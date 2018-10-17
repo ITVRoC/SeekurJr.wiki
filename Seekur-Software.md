@@ -164,7 +164,7 @@ Depois deve-se iniciar o nó de interface Aria:
 
 
 ```sh
-   $ rosrun pan_tilt_zoom pan_tilt_zoom_node
+   $ rosrun pan_tilt_zoom ptz_com4
 ```
 
 **Descrição**: Este nó utiliza a interface ARIA para enviar comandos de pan, tilt e zoom para a camera PTZ. Ao executá-lo deve se escolher as opções de câmera modelo RVISION e porta ttyS3. O node se subscreve no tópico do RosAria '/RosAria/ptz_goal' e quando uma mensagem chega ao tópico, ele chama um callback que manda o comando direto para o Aria, controlando a PTZ.
