@@ -47,7 +47,7 @@ ou através de arquivos launch
    $ rosrun rosarnl rosarnl_node
 ```
 
-**Descrição**: No pacote ROS-ARNL são criados tópicos que auxiliam no mapeamento e navegação do SEEKUR JR através de valores de odometria e leitura do laser.
+**Descrição**: No pacote ROS-ARNL são criados tópicos que auxiliam no mapeamento e navegação do SEEKUR JR através de valores de odometria e leitura do laser. Para mais informações:[ Manual Aria](http://robots.mobilerobots.com/docs/api/ARIA/2.9.1/docs/index.html)
 
 **OBS**: Os pacotes de  interface com o sistema ARIA (rosaria/rosarnl) utilizam a porta serial ttyS0. Esta porta também é utilizada pelo pacote P2OS_Driver. Portanto, por questões de compatiblidade os pacotes do sistema ARIA não são muito utilizados.
 
