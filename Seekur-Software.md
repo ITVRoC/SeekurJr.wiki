@@ -9,7 +9,7 @@ Logo após é necessário fazer o login no servidor:
    $   ssh guest@10.0.125.32
         password: mobilerobots
 ```
-#Pacotes
+# Pacotes
 Para trabalhar com o SEEKUR JR dentro do sistema ROS, foi necessário buscar pacotes  com drivers que oferecessem controle sobre a plataforma, o braço Schunk e os demais dispositivos (Cameras Stereo e PTZ, GPS, Laser, Bumpers, IMU).
 
 Os principais pacotes utilizados são:
