@@ -123,7 +123,7 @@ O pacote moveit_seekur foi gerado através do assistente do moveit (rosrun movei
 O arquivo URDF(Unified Robot Description Format) construído é baseado nos pacotes de descrição seekurjr_gazebo e schunk_description. Ele descreve os componentes principais do robô e é essencial para que o moveit possa calcular o espaço de trabalho em que pode atuar. 
 
 ```sh
-   $ roslaunch moveit_seekur demo.launch
+   $ roslaunch seekur_jr_moveit demo.launch
 ```
 
 **Descrição**: Carrega os parametros de controlador, matriz de conflitos e URDF gerados. Executa o pacote moveit e abri uma interface gráfica no RVIZ. Através da interface é possível ajustar a posição inicial e final desejada do braço, planejar a trajetória e executar o movimento planejado. Além disso, é possível inserir objetos no ambiente do manipulador para verificar trajetórias com desvio de obstáculos.
