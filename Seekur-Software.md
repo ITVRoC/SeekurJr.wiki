@@ -1,3 +1,15 @@
+#Conexão com o SeekurJr
+Primeiro é preciso definir a rota atravéz do ip do Seekur com o comando:
+```sh
+    $  sudo ip route add 10.0.125.0/24 via 10.0.126.1
+```
+### Comunicação 
+Logo após é necessário fazer o login no servidor:
+```sh
+   $   ssh guest@10.0.125.32
+        password: mobilerobots
+```
+#Pacotes
 Para trabalhar com o SEEKUR JR dentro do sistema ROS, foi necessário buscar pacotes  com drivers que oferecessem controle sobre a plataforma, o braço Schunk e os demais dispositivos (Cameras Stereo e PTZ, GPS, Laser, Bumpers, IMU).
 
 Os principais pacotes utilizados são:
