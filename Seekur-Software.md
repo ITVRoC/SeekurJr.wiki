@@ -1,4 +1,4 @@
-#Conexão com o SeekurJr
+# Conexão com o SeekurJr
 Primeiro é preciso definir a rota atravéz do ip do Seekur com o comando:
 ```sh
     $  sudo ip route add 10.0.125.0/24 via 10.0.126.1
