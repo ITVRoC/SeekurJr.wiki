@@ -32,7 +32,10 @@ Os pacotes podem ser executados de maneira direta utilizando o comando:
    rosrun nome_do_pacote nome_do_no
 ou através de arquivos launch 
    roslaunch nome_do_pacote nome_do_arquivo_launch.launch	
- 
+
+**OBS** Devido ao site do mobile robots estar fora do ar, é possivel acessa-lo apenas por cache:[Página Principal](http://web.archive.org/web/20180404225814/http://robots.mobilerobots.com:80/wiki/Main_Page) ou 
+[Categorias](http://web.archive.org/web/20180323175136/http://robots.mobilerobots.com:80/wiki/Special:Categories)
+  
 # Como executar os nós dos pacotes
 
 ## INTERFACE ARIA (ROSARIA/ROSARNL)
