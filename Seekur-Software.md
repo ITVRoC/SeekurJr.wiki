@@ -98,7 +98,11 @@ Este pacote gera a tranformada map → odom que jutamente com as tranformadas ge
 
 ## BRAÇO MANIPULADOR SCHUNK
 
-Para movimentar o braço SCHUNK deve-se inicialmente checar se as portas de inicialização (8 e 29) do mesmo foram ativadas. Para ativar as portas deve-se utilizar o comando “seekurPower -8 reset -29 reset”.
+Para movimentar o braço SCHUNK deve-se inicialmente checar se as portas de inicialização (8 e 29) do mesmo foram ativadas. Para ativar as portas deve-se utilizar o comando 
+
+```sh
+   $ seekurPower -8 reset -29 reset
+```
 
 ```sh
    $ roslaunch schunk_bringup lwa4p_solo.launch
