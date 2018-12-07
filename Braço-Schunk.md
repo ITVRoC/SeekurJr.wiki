@@ -1,0 +1,80 @@
+# Instalação do Braço Schunk 
+
+## Pacotes complementares 
+
+Primeiramente é necessário instalar alguns pacotes adicionais ao ROS:
+
+```sh
+$ sudo apt-get install -y git ros-kinetic-libntcan ros-kinetic-libpcan       \
+        ros-kinetic-controller-manager ros-kinetic-controller-manager-msgs \
+        ros-kinetic-joint-limits-interface ros-kinetic-cob-srvs            \
+        ros-kinetic-cob-control-mode-adapter ros-kinetic-cob-dashboard     \
+        ros-kinetic-cob-command-gui libmuparser-dev python-rosinstall     \
+        python-wstool
+```
+Verificar atualizações do rosdep:
+
+```sh
+$ rosdep update
+```
+## Pacotes do braço:
+
+Clonar os seguintes pacotes ao source do workspace:
+
+```sh 
+$ git clone https://github.com/ammarnajjar/ros_canopen.git -b no-lost-arbitration-handling
+$ git clone --single-branch -b kinetic https://github.com/ros-industrial/ros_canopen
+```
+
+## Moveit
+Instalar o pacote do Moveit:
+
+```sh 
+$ sudo apt install ros-kinetic-moveit
+```
+Em seguida, adicionar o seguinte pacote a source do workspace:
+```sh 
+$ git clone https://github.com/ammarnajjar/lwa4p_moveit_config.git
+```
+Instalar as dependências dos pacotes utilizados:
+
+```sh 
+$ rosdep install --from-paths src --ignore-src --rosdistro kinetic -y
+$ catkin_make
+```
+Interface CAN
+Configurações necessárias do CAN/USB:
+** OBS: ** As configurações devem ser realizadas antes de inicializar os pacotes
+
+```sh 
+$ sudo ip link set dev can0 down
+$ sudo ip link set can0 type can bitrate 500000
+$ sudo ip link set dev can0 up
+$ sudo ifconfig can0 txqueuelen 20
+```
+Os Pacotes usam a porta can0 como padrão.
+
+## Inicializando os braço Schunk
+ 
+Primeiro launch a ser utilizado, para o controle do braço
+
+```sh
+roslaunch schunk_lwa4p robot.launch
+```
+Iniciar o serviço de inicialização do braço:
+
+```sh
+rosservice call /arm/driver/init
+```
+A seguinte mensagem deve ser mostrada:
+
+
+```sh
+success: True 
+message: ''
+```
+### Pacote para movimentar o braço:
+
+```sh
+roslaunch lwa4p_movit_config demo.launch
+```
