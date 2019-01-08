@@ -22,7 +22,7 @@ $ rosdep update
 Clonar os seguintes pacotes ao source do workspace:
 
 ```sh 
-$ git clone https://github.com/ammarnajjar/ros_canopen.git -b no-lost-arbitration-handling
+$ git clone https://github.com/ipa320/schunk_robots.git -b indigo_dev
 $ git clone --single-branch -b kinetic https://github.com/ros-industrial/ros_canopen
 ```
 
@@ -42,8 +42,8 @@ Instalar as dependências dos pacotes utilizados:
 $ rosdep install --from-paths src --ignore-src --rosdistro kinetic -y
 $ catkin_make
 ```
-Interface CAN
-Configurações necessárias do CAN/USB:
+## Interface CAN
+Configurações necessárias do CAN/USB: 
 ** OBS: ** As configurações devem ser realizadas antes de inicializar os pacotes
 
 ```sh 
