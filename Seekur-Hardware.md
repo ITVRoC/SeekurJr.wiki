@@ -15,7 +15,7 @@ O Seekur Jr possui uma arquitetura em duas camadas, composta por um microcontrol
 
 **BUMPERS**
 
-O Seekur Jr possui oito bumpers (quatro na dianteira e quatro na traseira), que podem ser monitorados através do pacote Aria
+O Seekur Jr possui oito bumpers (quatro na dianteira e quatro na traseira), que podem ser monitorados através do pacote Aria.
 
 ![Dianteira](https://user-images.githubusercontent.com/44469467/50913911-97354000-141c-11e9-9f54-f2b7412ed4b6.jpeg)
 
