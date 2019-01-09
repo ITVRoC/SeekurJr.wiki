@@ -43,7 +43,7 @@ $ rosdep install --from-paths src --ignore-src --rosdistro kinetic -y
 $ catkin_make
 ```
 ## Interface CAN
-Instalação dos drivers necessários: (ITV PCAN Driver instalation) [https://github.com/ITVRoC/espeleorobo-raspberry/wiki/PCAN-driver-installation]
+Instalação dos drivers necessários: [ITV PCAN Driver instalation](https://github.com/ITVRoC/espeleorobo-raspberry/wiki/PCAN-driver-installation)
 
 Configurações necessárias do CAN/USB: 
 ** OBS: ** As configurações devem ser realizadas antes de inicializar os pacotes
