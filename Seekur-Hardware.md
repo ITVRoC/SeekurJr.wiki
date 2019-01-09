@@ -13,6 +13,17 @@ O Seekur Jr possui uma arquitetura em duas camadas, composta por um microcontrol
 
 {{::seekur_arquitetura.jpg?400|}} 
 
+**BUMPERS**
+
+O Seekur Jr possui oito bumpers (quatro na dianteira e quatro na traseira), que podem ser monitorados através do pacote Aria
+
+![Dianteira](https://user-images.githubusercontent.com/44469467/50913911-97354000-141c-11e9-9f54-f2b7412ed4b6.jpeg)
+
+![Traseira](https://user-images.githubusercontent.com/44469467/50913921-9bf9f400-141c-11e9-8980-8ab3b17fb6b6.jpeg)
+
+![Monitoramento através do Aria](https://user-images.githubusercontent.com/44469467/50913928-9e5c4e00-141c-11e9-9b0b-8e1e28225339.jpeg)
+
+
 **BRAÇO MANIPULADOR**
 
 O Schunk Powerball LWA 4P  é um braço robótico de 6 graus de liberdade. O dispositivo é constituido por três juntas compactas denominadas módulos ERB que integram dois eixos perpendiculares juntamente com seus circuitos de controle e acionamento. O manipulador possui um posicionamento preciso que é oferecido com a utilização de inversores harmônicos de folga zero, tornando-o ideal para tarefas robóticas de alta precisão. O braço é equipado com um efetuador de 2 graus de liberdade e um sensor de força e torque FTM 75. A comunicação com o manipulador é feita via CAN.
@@ -30,6 +41,14 @@ A RVISION SEE HP é uma camera robusta de pan/tilt/zoom que proporciona uma oper
 **LASER SICK**
 
 O laser SICK LMS111 é um laser monoplanar infravermelho que possui precisão e repetibilidade. O laser opera na faixa de 0 a 270 graus com resolução e alcance configuráveis. A comunicação é feita via ETHERNET pelo IP 192.168.0.1. O SEEKUR JR possui uma configuração de rede adicional para se comunicar com o laser.
+
+Na frente do  SICK LMS200 laser rangefinder existem 3 luzes: Vermelha, verde e amarelo
+   Quando apenas a luz vermelha e amarela estão ligadas, então um cliente (Como ARIA) se conectou ao laser, e  ele está inicializando. Quando a inicialização for completa, apenas a luz verde ficará acesa.
+A luz verde ficará acesa durante a operação (Alguns comandos de configurações podem alterar esta luz, porém ela irá retornar se tudo estiver correto).
+A luz vermelha ficará acesa (com a verde e a amarela desligadas) durante alguns comando de configuração.
+A luz amarela ficará piscando a 1Hz caso o SICK LMS200 detectar algum objeto ou sujera obstruindo a visão na superfície da janela frontal.
+As luzes amarela e vermeha ficarão piscando caso o SICK LMS200 não consiga retornar qualquer dado devido a alguma substância escura ou sujera obstruindo o laser.
+As luzes amarela e vermeha ficarão piscando rápido, a 5Hz, caso o SICK LMS200 tenha algum erro interno e não possa operar.
 
 **GPS**
 
