@@ -6,8 +6,8 @@ Primeiro é preciso definir a rota atravéz do ip do Seekur com o comando:
 ### Comunicação 
 Logo após é necessário fazer o login no servidor:
 ```sh
-   $   ssh guest@10.0.125.32
-        password: mobilerobots
+   $   ssh seekurjr@10.0.125.32
+        password: seekurjr
 ```
 # Pacotes
 Para trabalhar com o SEEKUR JR dentro do sistema ROS, foi necessário buscar pacotes  com drivers que oferecessem controle sobre a plataforma, o braço Schunk e os demais dispositivos (Cameras Stereo e PTZ, GPS, Laser, Bumpers, IMU).
@@ -50,7 +50,7 @@ ou através de arquivos launch
    $ rosrun rosarnl rosarnl_node
 ```
 
-**Descrição**: No pacote ROS-ARNL são criados tópicos que auxiliam no mapeamento e navegação do SEEKUR JR através de valores de odometria e leitura do laser. Para mais informações:[ Manual Aria](http://robots.mobilerobots.com/docs/api/ARIA/2.9.1/docs/index.html)
+**Descrição**: No pacote ROS-ARNL são criados tópicos que auxiliam no mapeamento e navegação do SEEKUR JR através de valores de odometria e leitura do laser. Para mais informações:[ Manual Aria](http://web.archive.org/web/20181126180001/robots.mobilerobots.com/docs/api/ARIA/2.9.1/docs/index.html)
 
 **OBS**: Os pacotes de  interface com o sistema ARIA (rosaria/rosarnl) utilizam a porta serial ttyS0. Esta porta também é utilizada pelo pacote P2OS_Driver. Portanto, por questões de compatiblidade os pacotes do sistema ARIA não são muito utilizados.
 
