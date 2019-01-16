@@ -42,8 +42,7 @@ $ sudo apt install ssh openssh-server openssh-client
 
 ```sh
 $ sudo apt-get install vnc4server
-
-vim ~/.vnc/xstartup
+$ vim ~/.vnc/xstartup
 	xrdb $HOME/.Xresources
 	startxfce4 &
 ```
@@ -51,95 +50,104 @@ vim ~/.vnc/xstartup
 ### Preparar rede:
 
 ```sh
-$ ls /etc/NetworkManager/system-connections/
+$ sudo vim /etc/NetworkManager/system-connections/itv_network
+	
+[connection]
+id=itv_network
+uuid=21277f8f-cbf1-30eb-bba4-1c8fcae7c906
+type=ethernet
+autoconnect-priority=-999
+permissions=
+secondaries=
+timestamp=1519176321
 
-itv_network-21277f8f-cbf1-30eb-bba4-1c8fcae7c906  
-	[connection]
-	id=itv_network
-	uuid=21277f8f-cbf1-30eb-bba4-1c8fcae7c906
-	type=ethernet
-	autoconnect-priority=-999
-	permissions=
-	secondaries=
-	timestamp=1519176321
+[ethernet]
+duplex=full
+mac-address=00:04:BF:B0:E8:57
+mac-address-blacklist=
 
-	[ethernet]
-	duplex=full
-	mac-address=00:04:BF:B0:E8:57
-	mac-address-blacklist=
+[ipv4]
+dns=8.8.8.8;8.8.4.4;
+dns-search=
+method=auto
 
-	[ipv4]
-	dns=8.8.8.8;8.8.4.4;
-	dns-search=
-	method=auto
-
-	[ipv6]
-	addr-gen-mode=stable-privacy
-	dns-search=
-	ip6-privacy=0
-	method=auto
-
-seekur_network
-	[connection]
-	id=seekur_network
-	uuid=98692b1f-a1d7-4be8-80e8-6a7e8d2b2de0
-	type=ethernet
-	interface-name=enp2s0
-	permissions=
-	secondaries=
-	timestamp=1519175480
-
-	[ethernet]
-	duplex=full
-	mac-address=00:04:BF:B0:E8:57
-	mac-address-blacklist=
-
-	[ipv4]
-	address1=10.0.125.32/24,10.0.125.1
-	address2=192.168.0.32/24
-	dns-search=
-	method=manual
-
-	[ipv6]
-	addr-gen-mode=stable-privacy
-	dns-search=
-	ip6-privacy=0
-	method=auto
-
-itv_seekur_static_network
-	[connection]
-	id=itv_seekur_static_network
-	uuid=0012cca9-78d3-4d11-86c0-d0da24f5d791
-	type=ethernet
-	interface-name=enp2s0
-	permissions=
-	secondaries=
-	timestamp=1544053214
-
-	[ethernet]
-	duplex=full
-	mac-address=00:04:BF:B0:E8:57
-	mac-address-blacklist=
-
-	[ipv4]
-	address1=10.2.1.104/24,10.2.1.254
-	address2=10.0.125.32/24
-	address3=192.168.0.32/24
-	dns=8.8.8.8;8.8.4.4;
-	dns-search=
-	may-fail=false
-	method=manual
-	route1=10.0.126.0/24,10.0.125.1
-	route2=10.2.9.0/24,10.2.1.254
-	route3=10.2.1.0/24,10.2.1.254
-
-	[ipv6]
-	addr-gen-mode=stable-privacy
-	dns-search=
-	ip6-privacy=0
-	method=auto
+[ipv6]
+addr-gen-mode=stable-privacy
+dns-search=
+ip6-privacy=0
+method=auto
 ```
 
+```sh
+$ sudo vim /etc/NetworkManager/system-connections/seekur_network
+
+[connection]
+id=seekur_network
+uuid=98692b1f-a1d7-4be8-80e8-6a7e8d2b2de0
+type=ethernet
+interface-name=enp2s0
+permissions=
+secondaries=
+timestamp=1519175480
+
+[ethernet]
+duplex=full
+mac-address=00:04:BF:B0:E8:57
+mac-address-blacklist=
+
+[ipv4]
+address1=10.0.125.32/24,10.0.125.1
+address2=192.168.0.32/24
+dns-search=
+method=manual
+
+[ipv6]
+addr-gen-mode=stable-privacy
+dns-search=
+ip6-privacy=0
+method=auto
+```
+```sh
+$ sudo vim /etc/NetworkManager/system-connections/itv_seekur_static_network
+
+[connection]
+id=itv_seekur_static_network
+uuid=0012cca9-78d3-4d11-86c0-d0da24f5d791
+type=ethernet
+interface-name=enp2s0
+permissions=
+secondaries=
+timestamp=1544053214
+
+[ethernet]
+duplex=full
+mac-address=00:04:BF:B0:E8:57
+mac-address-blacklist=
+
+[ipv4]
+address1=10.2.1.104/24,10.2.1.254
+address2=10.0.125.32/24
+address3=192.168.0.32/24
+dns=8.8.8.8;8.8.4.4;
+dns-search=
+may-fail=false
+method=manual
+route1=10.0.126.0/24,10.0.125.1
+route2=10.2.9.0/24,10.2.1.254
+route3=10.2.1.0/24,10.2.1.254
+
+[ipv6]
+addr-gen-mode=stable-privacy
+dns-search=
+ip6-privacy=0
+method=auto
+```
+Para conferir as redes:
+```sh
+$ ls /etc/NetworkManager/system-connections/ 
+
+itv_seekur_static_network      seekur_network     itv_network      
+```
 ### Preparar serial ports:
 
 ```sh
@@ -165,11 +173,8 @@ $ sudo vim /var/lib/setserial/autoserial.conf
 ```sh
 $ git clone https://github.com/reedhedges/AriaCoda
 $ cd AriaCoda
-$ vim Makefile
-```
---> **remover as linhas relacionadas ao csharp**
-
-```sh
+## Caso precide remover as linhas relacionadas ao csharp:
+## $ vim Makefile
 $ make
 $ sudo make install
 $ sudo ln /usr/local/Aria/examples/seekurPower /usr/bin/
