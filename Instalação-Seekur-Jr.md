@@ -207,15 +207,17 @@ $ sudo vim /etc/modules
 
 ### Instalar Lidar
 
-	Add rota:
+Add rota:
+
 ```sh
  $ sudo ip route add 192.168.0.0/24 dev enp2s0
 ```
-	Baixar e depois compilar: 
+Baixar e depois compilar: 
+
 ```sh
 $ git clone https://github.com/clearpathrobotics/LMS1xx
 ```	
-        Para rodar: 
+Para rodar: 
 ```sh
 $ rosrun lms1xx LMS1xx_node _host:=192.168.0.1
 ```
