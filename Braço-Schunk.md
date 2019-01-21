@@ -5,12 +5,7 @@
 Primeiramente é necessário instalar alguns pacotes adicionais ao ROS:
 
 ```sh
-$ sudo apt-get install -y git ros-kinetic-libntcan ros-kinetic-libpcan       \
-        ros-kinetic-controller-manager ros-kinetic-controller-manager-msgs \
-        ros-kinetic-joint-limits-interface ros-kinetic-cob-srvs            \
-        ros-kinetic-cob-control-mode-adapter ros-kinetic-cob-dashboard     \
-        ros-kinetic-cob-command-gui libmuparser-dev python-rosinstall     \
-        python-wstool
+$ sudo apt-get install -y git ros-kinetic-libntcan ros-kinetic-libpcan ros-kinetic-controller-manager ros-kinetic-controller-manager-msgs ros-kinetic-joint-limits-interface ros-kinetic-cob-srvs ros-kinetic-cob-control-mode-adapter ros-kinetic-cob-dashboard ros-kinetic-cob-command-gui libmuparser-dev python-rosinstall python-wstool
 ```
 Verificar atualizações do rosdep:
 
