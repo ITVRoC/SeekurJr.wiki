@@ -34,6 +34,23 @@ $ sudo apt-get install ros-kinetic-desktop-full
 ```sh
 $ sudo apt install ssh openssh-server openssh-client
 ```
+
+### Instalar sublime
+
+```sh
+$ wget -qO - https://download.sublimetext.com/sublimehq-pub.gpg | sudo apt-key add -
+
+$ sudo apt-get install apt-transport-https
+
+$ echo "deb https://download.sublimetext.com/ apt/stable/" | sudo tee /etc/apt/sources.list.d/sublime-text.list
+
+$ echo "deb https://download.sublimetext.com/ apt/dev/" | sudo tee /etc/apt/sources.list.d/sublime-text.list
+
+$ sudo apt-get update
+$ sudo apt-get install sublime-text
+
+```
+
 ### Instalar VNC:
 
 ```sh
@@ -42,6 +59,7 @@ $ vim ~/.vnc/xstartup
 	xrdb $HOME/.Xresources
 	startxfce4 &
 ```
+
 
 ### Preparar rede:
 
@@ -179,7 +197,9 @@ $ cd AriaCoda
 ## Caso precide remover as linhas relacionadas ao csharp:
 ## $ vim Makefile
 $ make
+$ make examples
 $ sudo make install
+$ sudo ldconfig
 $ sudo ln /usr/local/Aria/examples/seekurPower /usr/bin/
 ```
 
