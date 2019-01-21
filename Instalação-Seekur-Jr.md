@@ -19,6 +19,7 @@ $ sudo apt install traceroute
 $ sudo vim /etc/hosts
 	127.0.0.1       localhost
 	127.0.1.1       onboardpc
+        127.0.1.1       seekurjr-robot
 ```
 ### Instalar ROS:
 
@@ -39,13 +40,9 @@ $ sudo apt install ssh openssh-server openssh-client
 
 ```sh
 $ wget -qO - https://download.sublimetext.com/sublimehq-pub.gpg | sudo apt-key add -
-
 $ sudo apt-get install apt-transport-https
-
 $ echo "deb https://download.sublimetext.com/ apt/stable/" | sudo tee /etc/apt/sources.list.d/sublime-text.list
-
 $ echo "deb https://download.sublimetext.com/ apt/dev/" | sudo tee /etc/apt/sources.list.d/sublime-text.list
-
 $ sudo apt-get update
 $ sudo apt-get install sublime-text
 
@@ -53,14 +50,55 @@ $ sudo apt-get install sublime-text
 
 ### Instalar VNC:
 
+Instalação:
+
 ```sh
-$ sudo apt-get install vnc4server
-$ vim ~/.vnc/xstartup
-	xrdb $HOME/.Xresources
-	startxfce4 &
+$ sudo apt-get update
+$ sudo apt install xfce4 xfce4-goodies tightvncserver
+$ vncserver
+    password:seekurjr
 ```
+Configuração do VNC Server:
 
+```sh
+$ vncserver -kill :1
+$ vim ~/.vnc/xstartup
 
+	xrdb $HOME/.Xresources
+        startxfce4 &
+
+$ sudo chmod +x ~/.vnc/xstartup
+$ vncserver
+```
+Criando VNC Service File
+```sh
+$ sudo vim /etc/systemd/system/vncserver@.service
+
+        [Unit]
+        Description=Start TightVNC server at startup
+        After=syslog.target network.target
+
+        [Service]
+        Type=forking
+        User=seekurjr
+        PAMName=login
+        PIDFile=/home/seekurjr/.vnc/%H:%i.pid
+        ExecStartPre=-/usr/bin/vncserver -kill :%i > /dev/null 2>&1
+        ExecStart=/usr/bin/vncserver -depth 24 -geometry 1024x768 :%i
+        ExecStop=/usr/bin/vncserver -kill :%i
+
+        [Install]
+        WantedBy=multi-user.target
+```
+Inicializando o server
+```sh
+$ sudo systemctl daemon-reload
+$ sudo systemctl enable vncserver@1.service
+$ vncserver -kill :1
+$ sudo systemctl start vncserver@1
+##Para verificar se o server está rodando:
+$ sudo systemctl status vncserver@1
+```
 ### Preparar rede:
 
 ```sh
@@ -174,6 +212,7 @@ $ sudo chmod 600 seekur_network
 ```sh
 $ sudo apt install setserial
 $ sudo vim /var/lib/setserial/autoserial.conf
+
 	###PORT STATE GENERATED USING AUTOSAVE-ONCE###
 	###AUTOSAVE-ONCE###
 	###AUTOSAVE-ONCE###
@@ -182,7 +221,7 @@ $ sudo vim /var/lib/setserial/autoserial.conf
 	# If you want to configure this file by hand, use 
 	# dpkg-reconfigure setserial
 	# and change the configuration mode of the file to MANUAL. If you do not do this, this file may be overwritten automatically the next time you upgrade the
-	# package.
+        # package.
 	#
 	/dev/ttyS0 uart 16550A port 0x03f8 irq 4 baud_base 115200 spd_normal skip_test
 	/dev/ttyS1 uart 16550A port 0x02f8 irq 3 baud_base 115200 spd_normal skip_test
@@ -194,15 +233,16 @@ $ sudo vim /var/lib/setserial/autoserial.conf
 ```sh
 $ git clone https://github.com/reedhedges/AriaCoda
 $ cd AriaCoda
-## Caso precide remover as linhas relacionadas ao csharp:
+## Caso precise remover as linhas relacionadas ao csharp:
 ## $ vim Makefile
 $ make
 $ make examples
 $ sudo make install
-sudo vim /etc/ld.so.conf.d/aria-coda.conf
+$ sudo vim /etc/ld.so.conf.d/aria-coda.conf
+
 	/usr/local/Aria/lib
 
-sudo ldconfig
+$ sudo ldconfig
 $ sudo ln -s /usr/local/Aria/examples/seekurPower /usr/bin/
 ```
 
@@ -215,24 +255,37 @@ Substituir o conteúdo do arquivo abaixo por: [seekurjr.p](https://github.com/IT
 $ sudo vim /usr/local/Aria/params/seekurjr.p 
 ```
 
+Permissão para acesso as portas ttySx:
+```sh
+$ sudo adduser seekurjr dialout 
+```
 
 ### Instalar java:
 
-[Instalação Java ubuntu 16.04](https://www.digitalocean.com/community/tutorials/como-instalar-o-java-com-apt-get-no-ubuntu-16-04-pt)
+```sh
+$ sudo apt-get update
+$ sudo apt-get install default-jdk
+```
 
 ### Configuração do ARNL e ARIA (instalar versão 1.9.4 ou 1.9.2):
 	http://robots.mobilerobots.com/ARNL/download/prerelease/ (Site indisponível)
 	http://robots.mobilerobots.com/BaseArnl/download/current/ (Site indisponível)
 
-[Ros-arnl GitHub](https://github.com/MobileRobots/ros-arnl)
+Pacote [Ros-arnl](https://github.com/MobileRobots/ros-arnl)  GitHub:
 
+```sh
+git clone https://github.com/MobileRobots/ros-arnl.git
+```
+Pacote [Rosaria](https://github.com/MobileRobots/rosaria)  GitHub:
 
-[Rosaria GitHub](https://github.com/MobileRobots/rosaria)
-
+```sh
+git clone https://github.com/MobileRobots/rosaria.git
+```
 ### Colocar driver do esd_can2 no modules para sempre iniciar:
 
 ```sh
 $ sudo vim /etc/modules
+
 	# /etc/modules: kernel modules to load at boot time.
 	#
 	# This file contains the names of kernel modules that should be loaded
