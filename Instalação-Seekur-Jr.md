@@ -199,9 +199,14 @@ $ cd AriaCoda
 $ make
 $ make examples
 $ sudo make install
-$ sudo ldconfig
-$ sudo ln /usr/local/Aria/examples/seekurPower /usr/bin/
+sudo vim /etc/ld.so.conf.d/aria-coda.conf
+	/usr/local/Aria/lib
+
+sudo ldconfig
+$ sudo ln -s /usr/local/Aria/examples/seekurPower /usr/bin/
 ```
+
+
 
 ### Preparar configurações Aria:
 	
