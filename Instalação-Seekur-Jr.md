@@ -1,7 +1,3 @@
-- criar pull request com as modificações feitas no makefile do ariacoda (pasta git)
-- adicionar os passos necessários para instalar os aria
-- instalar rosaria e testar sensores
-
 # TUTORIAL: 
 
 Instalar xubuntu e remover unity:
