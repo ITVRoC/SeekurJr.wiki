@@ -38,8 +38,18 @@ $ rosdep install --from-paths src --ignore-src --rosdistro kinetic -y
 $ catkin_make
 ```
 ## Interface CAN
-Instalação dos drivers necessários: [ITV PCAN Driver installation](https://github.com/ITVRoC/espeleorobo-raspberry/wiki/PCAN-driver-installation)
+Instalação dos drivers necessários caso usar peak can: [ITV PCAN Driver installation](https://github.com/ITVRoC/espeleorobo-raspberry/wiki/PCAN-driver-installation)
 
+Para esd_usb2:
+```sh
+sudo vim /etc/modules
+
+	# /etc/modules: kernel modules to load at boot time.
+	#
+	# This file contains the names of kernel modules that should be loaded
+	# at boot time, one per line. Lines beginning with "#" are ignored.
+	esd_usb2
+```
 Configurações necessárias do CAN/USB: 
 ** OBS: ** As configurações devem ser realizadas antes de inicializar os pacotes
 
