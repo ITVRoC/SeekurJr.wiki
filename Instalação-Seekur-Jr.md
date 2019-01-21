@@ -28,11 +28,7 @@ $ sudo apt-key adv --keyserver hkp://ha.pool.sks-keyservers.net:80 --recv-key 42
 $ sudo apt-get update
 $ sudo apt-get install ros-kinetic-desktop-full
 ```
-### Preparar interfaces de rede:
 
-```sh
-$ sudo vim /etc/network/interfaces
-```
 ### Instalar ssh:
 
 ```sh
@@ -148,6 +144,13 @@ $ ls /etc/NetworkManager/system-connections/
 
 itv_seekur_static_network      seekur_network     itv_network      
 ```
+### Dando permissão as redes:
+```sh
+$ sudo chmod 600 itv_seekur_static_network 
+$ sudo chmod 600 itv_network
+$ sudo chmod 600 seekur_network
+```
+
 ### Preparar serial ports:
 
 ```sh
@@ -182,9 +185,11 @@ $ sudo ln /usr/local/Aria/examples/seekurPower /usr/bin/
 
 ### Preparar configurações Aria:
 	
+Substituir o conteúdo do arquivo abaixo por: [seekurjr.p](https://github.com/ITVRoC/SeekurJr/blob/master/seekurjr.p)
 ```sh
-$ sudo vim /usr/local/Aria/params/seekurjr.p
+$ sudo vim /usr/local/Aria/params/seekurjr.p 
 ```
+
 
 ### Instalar java:
 
