@@ -89,3 +89,10 @@ roslaunch lwa4p_movit_config demo.launch
 *OBS:* Caso a simulação do braço esteja em uma posição diferente da posição verdadeira do braço, basta desmarcar e marcar o tópico MotionPlanning no Rviz 
 
 ![Desmarcar e marcar a caixa do MotionPlannig](https://user-images.githubusercontent.com/44469467/51552291-69f28400-1e57-11e9-882d-27ff0cec0e41.jpeg) 
+
+# Calibração do Braço Schunk 
+
+
+Caso seja necessário a calibração ou o teste do braço Schunk, é possível realizá-la através do executável LWA_Tool, disponível na pasta CANopenToolsExt-1.0.2.8, no [github do Seekur.](https://github.com/ITVRoC/SeekurJr)
+
+Outra ferramenta que pode ser utilizada é COT_ReferenceTool.exe, que serve para alterar a referência de cada junta. Para isto, basta realizar os passos descritos na tela do programa. Além disso, existem outros executáveis na pasta que auxiliam na manutenção e observação dos parâmetros do braço.
