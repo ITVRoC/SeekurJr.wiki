@@ -88,7 +88,8 @@ roslaunch lwa4p_movit_config demo.launch
 
 *OBS:* Caso a simulação do braço esteja em uma posição diferente da posição verdadeira do braço, basta desmarcar e marcar o tópico MotionPlanning no Rviz 
 
-![Desmarcar e marcar a caixa do MotionPlannig](https://user-images.githubusercontent.com/44469467/51552291-69f28400-1e57-11e9-882d-27ff0cec0e41.jpeg) 
+![Desmarcar e marcar a caixa do MotionPlannig](https://user-images.githubusercontent.com/44469467/51626238-37fc2300-1f26-11e9-9119-beae1635bbff.png)
+
 
 # Calibração do Braço Schunk 
 
