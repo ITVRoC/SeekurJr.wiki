@@ -54,7 +54,7 @@ $ sudo apt install xfce4 xfce4-goodies tightvncserver
 $ vncserver
     password:seekurjr
 ```
-Configuration of the VNC Server:
+VNC Server configuration :
 
 ```sh
 $ vncserver -kill :1
