@@ -1,104 +1,105 @@
-# Conexão com o SeekurJr
-Primeiro é preciso definir a rota atravéz do ip do Seekur com o comando:
+# SeekurJr connection
+Setting the route through the Seekur jr IP:
 ```sh
     $  sudo ip route add 10.0.125.0/24 via 10.0.126.1
 ```
-### Comunicação 
-Logo após é necessário fazer o login no servidor:
+### Comunication
+Login to the server :
 ```sh
    $   ssh seekurjr@10.0.125.32
         password: seekurjr
 ```
-# Pacotes
-Para trabalhar com o SEEKUR JR dentro do sistema ROS, foi necessário buscar pacotes  com drivers que oferecessem controle sobre a plataforma, o braço Schunk e os demais dispositivos (Cameras Stereo e PTZ, GPS, Laser, Bumpers, IMU).
+# Packages
+To work with SEEKUR JR within the ROS system, it was necessary to search for packages with drivers that offer control over the platform, Schunk arm and other devices (Stereo and PTZ Cameras, GPS, Laser, Bumpers, IMU)
 
-Os principais pacotes utilizados são:
+The main packages are:
 
-  * **Rosaria/Ros-ARNL**: pacotes que fazem interface com o sistema Aria para comunicar com o SEEKUR JR.
-  * **p2os**: driver para acionamento dos motores da plataforma móvel através de comandos de velocidade. Disponibiliza interface para teleoperação através de teclado ou joystick.
-  * **schunk robotics**: driver e controlador do braço Schunk. O controlador atua no espaço das juntas utilizando interpolação pelo método spline. 
-  * **MoveIt!**: planeja trajetória com desvio de obstáculos e envia para o controlador do braço Schunk. Fornece interface gráfica e uma variedade de algorítimos de planejamento de trajetória com desvio de obstáculos. 
-  * **LMS1xx**: lê os valores de ângulo e distância fornecidos pelo laser.
-  * **gscam**: exibi as imagens adquiridas pela câmera PTZ.
-  * **mobile_ranger**: driver da câmera stereo que utiliza a biblioteca OpenCV para exibir imagens com disparidade e calcular a profundidade dos pontos selecionados. Além disso, foi incorporado nesse pacote um algorítimo de detecção de círculos e elipses.
-  * **seekurjr_description**: descreve o Seekur Jr no formato URDF (Unified Robot Description Format) 
-  * **GMapping**: utiliza o método SLAM (Simultaneous Localization and Mapping) para mapear o ambiente e localizar o Seekur Jr no mapa. 
-  * **move_base**: planeja e controla trajetórias para navegação autônoma com desvio de obstáculos. 
+  * **Rosaria/Ros-ARNL**: packets that interface with the Aria and Arnl system to communicate with SEEKUR JR.
+  * **p2os**: Package to control the engines of the mobile platform through speed commands. It provides interface for teleoperation through keyboard or joystick.
+  * **schunk robotics**: Driver and Schunk arm controller. The controller acts on the joint space using spline interpolation. 
+  * **MoveIt!**: Plan trajectory with detour of obstacles and sends to the Schunk arm controller. Provides graphical interface and a variety of obstacle trajectory path planning algorithms.
+  * **LMS1xx**: Reads the angle and distance values ​​provided by the laser LMS111.
+  * **gscam**: Displays the images captured by the PTZ .
+  * **mobile_ranger**: Stereo camera driver that uses the OpenCV library to display disparate images and calculate the depth of the selected points. In addition, an algorithm for detecting circles and ellipses was incorporated into this package.
+  * **seekurjr_description**: description of Seekur Jr in URDF format(Unified Robot Description Format) 
+  * **GMapping**: Package to map the environment and locate the Seekur Jr on the map using SLAM method (Simultaneous Localization and Mapping). 
+  * **move_base**: Planning and control of trajectories for autonomous navigation with detour of obstacles.
 
 
-O espaço de trabalho do ROS (catkin_ws/src) está dividido em pastas de acordo com as funcionalidades dos pacotes : Navegação/Mapeamento, Braço_Schunk, Moveit, URDF, Camera_stereo, Camera PTZ, GPS e ROSARIA/ROSARNL.
+The ROS workspace (catkin_ws / src) is divided into folders according to the functionalities of the packages: Navigation / Mapping, Schunk Arm, Moveit, URDF, Camera_stereo, PTZ Camera, GPS and ROSARY / ROSARNL.
 
-Os pacotes podem ser executados de maneira direta utilizando o comando:
-   rosrun nome_do_pacote nome_do_no
-ou através de arquivos launch 
-   roslaunch nome_do_pacote nome_do_arquivo_launch.launch	
+Packages can be executed directly using the command:
+   rosrun package_name node_name
+or through launch files
+   roslaunch package_name launch_name.launch	
 
-**OBS** Devido ao site do mobile robots estar fora do ar, é possivel acessa-lo apenas por cache:[Página Principal](http://web.archive.org/web/20180404225814/http://robots.mobilerobots.com:80/wiki/Main_Page) ou 
-[Categorias](http://web.archive.org/web/20180323175136/http://robots.mobilerobots.com:80/wiki/Special:Categories)
+**OBS** Due to the mobile robots site being off the air, it is possible to access it only by cache:[Main page](http://web.archive.org/web/20180404225814/http://robots.mobilerobots.com:80/wiki/Main_Page) ou 
+[categories](http://web.archive.org/web/20180323175136/http://robots.mobilerobots.com:80/wiki/Special:Categories)
   
-# Como executar os nós dos pacotes
+# Running the packages
 
-## INTERFACE ARIA (ROSARIA/ROSARNL)
+## ARIA INTERFACE (ROSARIA/ROSARNL)
 
 ```sh
    $ rosrun rosaria RosAria _port:=/dev/ttyS0
 ```
 
-**Descrição**: No pacote ROSARIA são criados tópicos que demonstram o status de alguns dispotivios do SEEKUR JR como os bumpers e a bateria.
+**Description**: In the ROSARIA package are created topics that demonstrate the status of some SEEKUR JR devices such as bumpers and battery.For more information [Aria Manual](http://web.archive.org/web/20181126180001/robots.mobilerobots.com/docs/api/ARIA/2.9.1/docs/index.html)
 
 ```sh
    $ rosrun rosarnl rosarnl_node
 ```
 
-**Descrição**: No pacote ROS-ARNL são criados tópicos que auxiliam no mapeamento e navegação do SEEKUR JR através de valores de odometria e leitura do laser. Para mais informações:[ Manual Aria](http://web.archive.org/web/20181126180001/robots.mobilerobots.com/docs/api/ARIA/2.9.1/docs/index.html)
+**Description**: In the ROS-ARNL package topics are created to help in the mapping and navigation of SEEKUR JR through values ​​of odometry and laser reading. 
 
-**OBS**: Os pacotes de  interface com o sistema ARIA (rosaria/rosarnl) utilizam a porta serial ttyS0. Esta porta também é utilizada pelo pacote P2OS_Driver. Portanto, por questões de compatiblidade os pacotes do sistema ARIA não são muito utilizados.
+**OBS**: The ARIA (rosaria / rosarnl) system interface packages use the ttyS0 serial port. This port is also used by the P2OS_Driver package. Therefore, for compatibility reasons, ARIA system packages are not widely used.
 
 ## LASER SICK (LMS1XX)
 
 ```sh
    $ rosrun lms1xx LMS1xx_node _host:=192.168.0.1
 ```
-**Descrição**: Este nó é o driver de comunicação com o laser que cria o tópico /scan que recebe as medicões feitas pelo laser no formato de mensagem sensor_msgs/LaserScan.
+**Description**: This node is the laser communication driver that creates the topic / scan that receives the laser measurements in the sensor_msgs / LaserScan message format.
 
-## MAPEAMENTO E NAVEGAÇÃO (P2OS)
+## MAPPING AND NAVIGATION (P2OS)
 
-As operações de mapeamento e navegação precisam das transformadas (/tf) entre os componentes da plataforma para funionar. Quando estes pacotes são executados em outra máquina, é necessário que haja uma sincronia de clock entre as mesmas para que as transformadas sejam encontradas no tempo correto. Para isso, pode ser utilizado o servidor NTP. O SEEKUR JR está configurado (/etc/ntp.conf) para ser cliente de servidores NTP. Assim, configurando a outra máquina como servidor (/etc/ntp.conf), pode-se utilizar o comando
+Mapping and navigation operations need the transformations (/ tf) between the platform components to function. When these packets are run on another machine, there must be clock synchronization between them so that the packets are found at the correct time. For this, the NTP server can be used. SEEKUR JR is configured (/etc/ntp.conf) to be an NTP server client. Thus, by configuring the other machine as a server (/etc/ntp.conf), you can use the command:
+
 ```sh
-   sudo ntpdate -u "ip_da_outra_maquina"
+   sudo ntpdate -u "remote_pc_IP"
 ```
-Este comando deve-ser executado no terminal do SEEKUR JR para que ele se sincronize com a outra máquina.
+This command must be executed on the SEEKUR JR terminal so that it synchronizes with the other machine.
 
 ```sh
    $ roslaunch p2os_launch pioneerMasterLaunchFile.launch
 ```
 
-**Descrição**: Este arquivo launch é composto por diversos arquivos launch. Estes launchs basicamente executam nós que possibilitam a teleoperação do SEEKUR JR e futuro mapeamento do ambiente, como descrito a seguir:
-p2os_driver :  comunica com os motores e IMU do SEEKUR JR. Gera a transformada base_link → Odom.
-teleop_keyboard: possibilita teleoperação por teclado.
-teleop_joy: possibilita teleoperação por joystick.
-sicklms: chama o nó de comunicação com o laser descrito anteriormente (LMS1XX).
-tf_base_link_to_laser: Gera uma transformada estática entre o base_link e o laser.
+**Description**: This launch file consists of several launch files. These launchs basically execute nodes that enable the teleoperation of SEEKUR JR and future mapping of the environment, as described below:
+p2os_driver: communicates with SEEKUR JR engines and IMU. Generates the base_link → Odom transform.
+teleop_keyboard: enables teleoperation by keyboard.
+teleop_joy: enables teleoperation by joystick.
+sicklms: calls the communication node with the laser described previously (LMS1XX).
+tf_base_link_to_laser: Generates a static transform between the base_link and the laser.
 
 ```sh
    $ roslaunch p2os_launch gmapping.launch
 ```
 
-**Descrição**: Este launch executa o nó de mapeamento que utliza a técnica SLAM. O nó recebe os valores de leitura do laser através do tópico /scan e então gera um mapa do ambiente no tópico /map cujo tipo de mensagem é nav_msgs/OccupancyGrid.
-Este pacote gera a tranformada map → odom que jutamente com as tranformadas geradas anteriormente (odom → base_link → laser) possibilitam calcular a localização do SEEKUR JR dentro do mapa gerado. A localização do SEEKUR JR é publicada no tópico /pose.
+**Description**: This launch executes the mapping node that uses the SLAM technique. The node receives the laser read values ​​through the / scan topic and then generates a map of the environment in the / map topic whose message type is nav_msgs / OccupancyGrid.
+This package generates the transformed map → odom, which, with the previously generated transforms (odom → base_link → laser), makes it possible to calculate the location of SEEKUR JR within the generated map. The location of SEEKUR JR is published in the / pose topic.
 
 ```sh
    $ roslaunch p2os_launch navigation.launch
 ```
 
-**Descrição**: Este launch é composto por outros arquivos launch. Estes launchs são basicamente  configurações para que o pacote move_base execute tarefas de navegação com desvio de obstáculos. Antes de executar este launch, deve-se executar primeiro o gmapping, pois o navigation precisa de um mapa para funcionar. Quando executado, o navigation gera um mapa de custo local e global. Tanto para visualizar os mapas quanto para indicar o ponto objetivo de trajetória deve ser utilizado o RVIZ (rosrun rviz rviz). No RVIZ o ponto objetivo é indicado através da opcao 2D Nav Goal. Ao escolher o ponto final em que o SEEKUR JR deverá estar, o controlador irá (base_local_planner) gerar uma trajetória global e local. A trajetória global está direcionada para atingir o ponto final escolhido. Já a trajetória local está direcionada para desvio de obstáculos nas regiões próximas ao SEEKUR JR. Ambas as trajetórias também podem ser visualizadas no RVIZ. 
+**Descrição**: This launch consists of other launch files. These launchs are basically settings so that the move_base package performs navigation tasks with obstacle bypass. Before running this launch, you must first run gmapping because the navigation needs a map to work. When executed, navigation generates a local and global cost map. The RVIZ (rosrun rviz rviz) must be used both to visualize the maps and to indicate the trajectory target point. In RVIZ the target point is indicated by the 2D Nav Goal option. By choosing the endpoint where SEEKUR JR should be, the controller will (local_local_base) generate a global and local trajectory. The overall trajectory is directed towards the end point chosen. The local trajectory is directed towards the diversion of obstacles in the regions near SEEKUR JR. Both paths can also be viewed in RVIZ.
 
-**Obs**: Para verificar em tempo real todas os parametros de navegação configurados no move_base, pode-se utilizar o comando “rosrun rqt_reconfigure rqt_reconfigure”. Através dessa ferramenta é possível verificar mais rapidamente o impacto de cada parâmetro no desempenho do robô.
+**Obs**: To verify in real time all navigation parameters configured in the move_base, you can use the command "rosrun rqt_reconfigure rqt_reconfigure". Through this tool it is possible to more quickly verify the impact of each parameter on the performance of the robot. 
 
 
-## BRAÇO MANIPULADOR SCHUNK
+## SCHUNK ARM
 
-Para movimentar o braço SCHUNK deve-se inicialmente checar se as portas de inicialização (8 e 29) do mesmo foram ativadas. Para ativar as portas deve-se utilizar o comando 
+To move the SCHUNK arm you should first check if the doors (8 and 29) of the arm have been activated. To activate the ports:
 
 ```sh
    $ seekurPower -8 reset -29 reset
@@ -108,106 +109,126 @@ Para movimentar o braço SCHUNK deve-se inicialmente checar se as portas de inic
    $ roslaunch schunk_bringup lwa4p_solo.launch
 ```
 
-**Descrição**: Este launch executa o driver do braço schunk que se comunica através do protocolo CAN. Juntamente com o driver é criado um servidor de ações do tipo FollowJointTrajectory que serve como interface para se comunicar com o controlador do braço. Ao enviar comandos de posição do braço para o controlador (através do tópico:FollowJointTrajectory/goal) , este utiliza o método spline para interpolar pontos e gerar uma trajetória. O envio de comandos para o controlador do braço pode ser feito através de uma interface que vem junto com o pacote chamada Dashboard ou através do pacote Moveit.
+**Description**: This launch executes the schunk arm driver that communicates through the CAN protocol. Along with the driver is created an action server of type FollowJointTrajectory that serves as interface to communicate with the arm controller. When sending arm position commands to the controller (via the topic: FollowJointTrajectory / goal), it uses the spline method to interpolate points and generate a trajectory. Sending commands to the arm controller can be done through an interface that comes along with the package called Dashboard or through the Moveit package.
 
 ```sh
    $ roslaunch schunk_bringup dashboard_lwa4p.launch
 ```
 
-**Descrição**: Interface para enviar comandos para o controlador do braço schunk. Uma vez que o driver do braço foi iniciado, deve-se utilizar o comando Init All para inicializar todos os nós do braço (Usualmente a inicialização falha na primeira tentativa. Assim, deve-se reiniciar o driver lwa4p_solo e depois tentar o comando novamente).
+**Description**: Interface to send commands to the schunk arm controller. Once the arm driver has been started, you must use the Init All command to initialize all nodes in the arm (usually the boot fails on the first attempt, so you must restart the lwa4p_solo driver and then try the command again)
 
-**Obs**: Além do acionamento do braço via ROS é possível acioná-lo diretamente através da biblioteca IPA_CANOPEN localizada na pasta do pacote schunk_robots. Na pasta ipa_canopen/ipa_canopen_core/bin existem arquivos executáveis que permitem mover e calibrar os nós do braço. Dentre os parâmetros necessários vale ressaltar que o braço está localizado em /dev/pcan33 e que a comunicação funciona somente com o conversor PeakCan.
+**Obs**: In addition to triggering the arm via ROS it is possible to trigger it directly through the IPA_CANOPEN library located in the schunk_robots package folder. In the ipa_canopen / ipa_canopen_core / bin folder there are executable files that allow you to move and calibrate the arm nodes. Among the necessary parameters it is worth mentioning that the arm is located in / dev / pcan33 and that the communication works only with the PeakCan converter.
 
 ## MOVEIT
 
-**Obs**: Para executar o moveit primeiramente é necessário executar o driver/controlador do braço e ativar as juntas do manipulador através do comando init all no dashboard.
+**Obs**: To execute the moveit first you need to run the driver / controller arm and activate the joints of the handler through the init all command on the dashboard.
 
 
  ### Moveit_seekur
 
-O pacote moveit_seekur foi gerado através do assistente do moveit (rosrun moveit_setup_assistant moveit_setup_assistant). Para gerar este pacote no assistente foi carregado o arquivo urdf.xacro do SEEKUR JR equipado com o braço schunk. 
+The moveit_seekur package was generated through the moveit assistant (rosrun moveit_setup_assistant moveit_setup_assistant). To generate this package in the wizard, the file urdf.xacro of the SEEKUR JR equipped with the schunk arm was loaded.
 
-O arquivo URDF(Unified Robot Description Format) construído é baseado nos pacotes de descrição seekurjr_gazebo e schunk_description. Ele descreve os componentes principais do robô e é essencial para que o moveit possa calcular o espaço de trabalho em que pode atuar. 
+The built-in Unified Robot Description Format (URDF) file is based on the seekurjr_gazebo and schunk_description description packages. It describes the main components of the robot and is essential for the moveit to calculate the workspace in which it can act.
 
 ```sh
    $ roslaunch seekur_jr_moveit demo.launch
 ```
 
-**Descrição**: Carrega os parametros de controlador, matriz de conflitos e URDF gerados. Executa o pacote moveit e abri uma interface gráfica no RVIZ. Através da interface é possível ajustar a posição inicial e final desejada do braço, planejar a trajetória e executar o movimento planejado. Além disso, é possível inserir objetos no ambiente do manipulador para verificar trajetórias com desvio de obstáculos.
-
+**Description**: Loads the generated controller, conflict matrix, and URDF parameters. Run the moveit package and open a GUI in RVIZ. Through the interface it is possible to adjust the initial and desired position of the arm, to plan the trajectory and to execute the planned movement. In addition, it is possible to insert objects in the manipulator environment to check trajectories with obstacle bypass.
 
 
 ### Moveit_interface_seekur
 
-O moveit_interface deve ser executado após o demo.launch. Este pacote foi criado para enviar requisições ao moveit através de um nó dentro do ROS. O pacote é constituído por 2 nós.
+The moveit_interface must be run after demo.launch. This package was created to send requests to the moveit through a node within the ROS. The package consists of 2 nodes.
 
 ```sh
    $ rosrun moveit_interface_seekur move_group_interface_seekur
 ```
 
-**Descrição**: Este nó integra a identificação de elipses com a manipulação do braço Schunk. Para isso, ele recebe os valores de posição e profundidade enviados pela camera_stereo (mobile_ranger) e então calcula a posição final do efetuador do braço. Utilizando a posição atual e a posição final calculada uma requisição de planejamento de trajetória é enviada ao moveit.  Caso uma trajetória seja encontrada, ela será executada.
+**Description**: This node integrates the identification of ellipses with the manipulation of the Schunk arm. To do this, it receives the position and depth values ​​sent by camera_stereo (mobile_ranger) and then calculates the end position of the arm effector. Using the current position and calculated final position a path planning request is sent to the moveit. If a trajectory is found, it will be executed.
 
 ```sh
    $ rosrun moveit_interface_seekur move_group_interface_integrado
 ```
 
-**Descrição**: Este nó foi criado para integrar o sistema de navegação da plataforma, a identificação de furos e a manipulação do braço schunk. Ao ser executado este nó fica aguardando um sinal do move_base de que a navegação foi concluída com sucesso. Após o sinal positivo da navegação o algorítimo executado é semelhante ao do nó anterior.
+**Description**: This knot was created to integrate the platform navigation system, the identification of holes and the manipulation of the schunk arm. When executed this node is waiting for a signal from the move_base that the navigation was completed successfully. After the positive sign of navigation the executed algorithm is similar to the one of the previous node.
 
 ## CAMERA PTZ
 
-Antes de executar o nó da PTZ é necessário configurar o v4l2 para o formato NTSC, através do comando: 
+Before running the PTZ node it is necessary to configure v4l2 for the NTSC format, through the command:
+
 ```sh 
 $ v4l2-ctl -s ntsc
 ```
-Além disso, é necessário checar se a porta 10 do SEEKUR JR está ativada. Para ativar a porta deve-se utilizar o comando: 
+In addition, it is necessary to check if port 10 of the SEEKUR JR is activated. To activate the port:
+
 ```sh
 $ seekurPower -10 reset
 ```
-### Launcher para captura de imagens:
+### Launcher for capturing images:
 
 ```sh
    $ roslaunch gscam camera_raw.launch
 ```
 
-**Descrição**: publica as imagens da camera PTZ em um tópico do tipo sensor_msgs/Image. As imagens podem ser visualizadas na janela que se abre ao executar o nó ou através do RVIZ.
+**Description**: Publishes the images of the PTZ camera in a topic of type sensor_msgs / Image. Images can be viewed in the window that opens when executing the node or through RVIZ.
 
-### Nó para controle da PTZ:
+### Node for PTZ control:
 
-Para controlar a camera PTZ pelo ROS, deve-se primeiramente iniciar o RosAria:
-
-```sh
-   $ rosrun rosaria RosAria
-```
-
-Depois deve-se iniciar o nó de interface Aria:
-
+To control the PTZ camera by the ROS, you must first start the RosAria:
 
 ```sh
-   $ rosrun pan_tilt_zoom ptz_com4
+   $ rosrun rosaria RosAria _port:=/dev/ttyS0
+
+```
+Then you must start the Aria interface node:
+
+
+```sh
+   $ rosrun pan_tilt_zoom ptz_commander_node
 ```
 
-**Descrição**: Este nó utiliza a interface ARIA para enviar comandos de pan, tilt e zoom para a camera. O node se subscreve no tópico do RosAria '/RosAria/ptz_goal' e quando uma mensagem chega ao tópico, ele chama um callback que manda o comando direto para o Aria, controlando a PTZ.
+**Description**: This node uses the ARIA interface to send pan, tilt, and zoom commands to the camera. The node subscribes to the topic '/ ptz_goal' and when a message arrives at the topic, it calls a callback that sends the command direct to Aria, controlling the PTZ. It also allows you to use the keyboard to move the camera. However using this method, no messages will be published in the topic. Commands are sent directly to the serial port.
+
+to publish a command to PTZ:
+
+```sh
+   $  rostopic pub -1 /ptz_goal pan_tilt_zoom/pan_tilt_goal  '{pan: 0, tilt: 0, zoom: 0}'
+```
+When publishing a message, if the limits of the ptz are exceeded, the value that the camera will receive will be the maximum value.
+
+MAX_PAN = 180 - maximum degrees the unit can pan (clockwise from top).
+
+MIN_PAN = -180 - minimum degrees the unit can pan (counterclockwise from top).
+
+MIN_TILT = -30 - minimum degrees the unit can tilt.
+
+MAX_TILT = 60 - maximum degrees the unit can tilt.
+
+MIN_ZOOM = 0 - minimum value for zoom.
+
+MAX_ZOOM = 32767 - maximum value for zoom.
 
 ## CAMERA STEREO (MOBILE_RANGER)
 
-A câmera estéreo MobileRanger tem sua própria placa de processamento nDepth cujo driver eagle cria um dispositivo no diretório /dev/eagle0.
-Foi criado um pacote “mobile_ranger” que utiliza um código baseado na biblioteca OPENCV  que veio com o SEEKUR JR de fábrica.
+The MobileRanger stereo camera has its own nDepth processing card whose eagle driver creates a device in the / dev / eagle0 directory.
+A "mobile_ranger" package was created that uses a code based on the OPENCV library that came with the factory SEEKUR JR.
 
 ```sh
    $ rosrun mobile_ranger stereo_cam
 ```
-**Descrição**: Baseado no código opencv_simple_color. Este nó publica em 3 tópicos. O tópico /stereo_cam_right exibe as imagens raw da camera direita, o tópico /stereo_cam_disp_nocolor exibe as imagens com disparidade e o tópico /stereo_cam_disp exibe a imagem com disparidade onde a profundidade é diferenciada por cores.
+**Description**: Based on the opencv_simple_color code. This node publishes in 3 topics. The / stereo_cam_right topic displays the raw images from the right camera, the / stereo_cam_disp_nocolor topic displays the disparate images, and the / stereo_cam_disp topic displays the disparate image where the depth is differentiated by color.
 
 ```sh
    rosrun mobile_ranger stereo_cam_distance
 ```
 
-**Descrição**: Baseado no código opencv_simple_color_mouse e no código de detecção de elipses fast_ellipse_detector. Este nó além de publicar os tópicos do nó anterior, ele publica as coordenadas e profundidade da imagem no centro do círculo ou elipse detectado. A profundidade e coordenadas são calculados através de uma média móvel com um buffer de 5 valores.  Os valores médios são publicados no tópico  /depth.
+**Description**: Based on the opencv_simple_color_mouse code and the fast_ellipse_detector ellipsis detection code. This node in addition to publishing the topics of the previous node, it publishes the coordinates and depth of the image in the center of the detected circle or ellipse. The depth and coordinates are calculated through a moving average with a 5-value buffer. Average values ​​are published in the / depth topic.
 
 
 ## GPS
 
-Inicialmente deve-se liberar energia para o GPS através da porta 6 do SEEKUR JR. através do comando:
+Initially you should release power to the GPS through port 6 of the SEEKUR JR. through the command:
 
 ```sh
    $ seekurPower -6 reset
@@ -218,7 +239,7 @@ Para executar o nó do GPS, utiliza-se o comando:
    $ rosrun nmea_gps_driver nmea_gps_driver_py
 ```
 
-**Descrição**: Este nó publica tópicos como posição (/fix), velocidade (/vel) e tempo de referência (/time_reference) do GPS.
+**Description**: This node publishes topics such as position (/ fix), speed (/ vel), and GPS reference time (/ time_reference).
 
-**Obs**: O GPS necessita de um mínimo de satélites para conseguir calcular sua posição. Dentro do laboratório do ITV este número não é alcançado e o GPS não retorna valores corretos. O GPS possui um aplicativo para windows (Agremote) que gera um diagnóstico com mais detalhes. 
+**Obs**: The GPS needs a minimum of satellites to calculate its position. Inside the ITV lab this number is not reached and GPS does not return correct values. GPS has an application for windows (Agremote) that generates a diagnosis in more detail.
 
