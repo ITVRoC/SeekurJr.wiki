@@ -1,6 +1,6 @@
 # TUTORIAL: 
 
-Instalar xubuntu e remover unity:
+Install xubuntu and remove unity:
 
 ```sh
 $ sudo apt install xubuntu-desktop
@@ -9,7 +9,7 @@ $ sudo apt install htop
 $ sudo apt install traceroute
 ```
 
-### Editar hosts:
+### Edit hosts:
 
 ```sh
 $ sudo vim /etc/hosts
@@ -17,7 +17,7 @@ $ sudo vim /etc/hosts
 	127.0.1.1       onboardpc
         127.0.1.1       seekurjr-robot
 ```
-### Instalar ROS:
+### Install ROS:
 
 ```sh
 $ sudo sh -c 'echo "deb http://packages.ros.org/ros/ubuntu $(lsb_release -sc) main" > /etc/apt/sources.list.d/ros-latest.list'
@@ -26,13 +26,13 @@ $ sudo apt-get update
 $ sudo apt-get install ros-kinetic-desktop-full
 ```
 
-### Instalar ssh:
+### Install ssh:
 
 ```sh
 $ sudo apt install ssh openssh-server openssh-client
 ```
 
-### Instalar sublime
+### Install sublime
 
 ```sh
 $ wget -qO - https://download.sublimetext.com/sublimehq-pub.gpg | sudo apt-key add -
@@ -44,9 +44,9 @@ $ sudo apt-get install sublime-text
 
 ```
 
-### Instalar VNC:
+### Install VNC:
 
-Instalação:
+Installation:
 
 ```sh
 $ sudo apt-get update
@@ -54,7 +54,7 @@ $ sudo apt install xfce4 xfce4-goodies tightvncserver
 $ vncserver
     password:seekurjr
 ```
-Configuração do VNC Server:
+Configuration of the VNC Server:
 
 ```sh
 $ vncserver -kill :1
@@ -66,7 +66,7 @@ $ vim ~/.vnc/xstartup
 $ sudo chmod +x ~/.vnc/xstartup
 $ vncserver
 ```
-Criando VNC Service File
+Creating a VNC Service File
 ```sh
 $ sudo vim /etc/systemd/system/vncserver@.service
 
@@ -86,7 +86,7 @@ $ sudo vim /etc/systemd/system/vncserver@.service
         [Install]
         WantedBy=multi-user.target
 ```
-Inicializando o server
+Initializing the server
 ```sh
 $ sudo systemctl daemon-reload
 $ sudo systemctl enable vncserver@1.service
@@ -95,7 +95,7 @@ $ sudo systemctl start vncserver@1
 ##Para verificar se o server está rodando:
 $ sudo systemctl status vncserver@1
 ```
-### Preparar rede:
+### Preparing the network:
 
 ```sh
 $ sudo vim /etc/NetworkManager/system-connections/itv_network
@@ -190,20 +190,20 @@ dns-search=
 ip6-privacy=0
 method=auto
 ```
-Para conferir as redes:
+Checking the network:
 ```sh
 $ ls /etc/NetworkManager/system-connections/ 
 
 itv_seekur_static_network      seekur_network     itv_network      
 ```
-### Dando permissão as redes:
+### Giving permissions to networks:
 ```sh
 $ sudo chmod 600 itv_seekur_static_network 
 $ sudo chmod 600 itv_network
 $ sudo chmod 600 seekur_network
 ```
 
-### Preparar serial ports:
+### Preparing serial ports:
 
 ```sh
 $ sudo apt install setserial
@@ -224,7 +224,7 @@ $ sudo vim /var/lib/setserial/autoserial.conf
 	/dev/ttyS2 uart 16550A port 0x03e8 irq 7 baud_base 115200 spd_normal skip_test
 	/dev/ttyS3 uart 16550A port 0x02e8 irq 5 baud_base 115200 spd_normal skip_test
 ```
-### Instalar AriaCoda:
+### Install AriaCoda:
 
 ```sh
 $ git clone https://github.com/reedhedges/AriaCoda
@@ -244,40 +244,47 @@ $ sudo ln -s /usr/local/Aria/examples/seekurPower /usr/bin/
 
 
 
-### Preparar configurações Aria:
+### Preparing Aria configurations:
 	
-Substituir o conteúdo do arquivo abaixo por: [seekurjr.p](https://github.com/ITVRoC/SeekurJr/blob/master/seekurjr.p)
+Replace the contents of the file below with the following file: [seekurjr.p](https://github.com/ITVRoC/SeekurJr/blob/master/seekurjr.p)
 ```sh
 $ sudo vim /usr/local/Aria/params/seekurjr.p 
 ```
 
-Permissão para acesso as portas ttySx:
+Permission to access the ports ttySx:
 ```sh
 $ sudo adduser seekurjr dialout 
 ```
 
-### Instalar java:
+### Install java:
 
 ```sh
 $ sudo apt-get update
 $ sudo apt-get install default-jdk
 ```
 
-### Configuração do ARNL e ARIA (instalar versão 1.9.4 ou 1.9.2):
-	http://robots.mobilerobots.com/ARNL/download/prerelease/ (Site indisponível)
-	http://robots.mobilerobots.com/BaseArnl/download/current/ (Site indisponível)
+### Configuration of ARNL e ARIA (install version 1.9.4 or 1.9.2):
+http://robots.mobilerobots.com/ARNL/download/prerelease/ (Site unavailable)
 
-Pacote [Ros-arnl](https://github.com/MobileRobots/ros-arnl)  GitHub:
+http://robots.mobilerobots.com/BaseArnl/download/current/ (Site unavailable)
+
+Use the following links to download and install Aria and ARNL:
+
+[ARNL install packages](https://github.com/ITVRoC/SeekurJr/tree/master/Seekur_16.04/Downloads/Arnl)
+
+[ARIA ITV .deb](https://github.com/ITVRoC/SeekurJr/blob/master/Seekur_16.04/Downloads/libaria_2.9.4.1%2Bubuntu16%7Eitvroc_amd64.deb)
+
+Packages [Ros-arnl](https://github.com/MobileRobots/ros-arnl)  GitHub:
 
 ```sh
 git clone https://github.com/MobileRobots/ros-arnl.git
 ```
-Pacote [Rosaria](https://github.com/MobileRobots/rosaria)  GitHub:
+Package [Rosaria](https://github.com/MobileRobots/rosaria)  GitHub:
 
 ```sh
 git clone https://github.com/MobileRobots/rosaria.git
 ```
-### Colocar driver do esd_can2 no modules para sempre iniciar:
+### Permission to access esd_can2 driver in modules to always start:
 
 ```sh
 $ sudo vim /etc/modules
@@ -289,19 +296,19 @@ $ sudo vim /etc/modules
 	esd_usb2
 ```
 
-### Instalar Lidar
+### Install Lidar
 
-Add rota:
+Add rote:
 
 ```sh
  $ sudo ip route add 192.168.0.0/24 dev enp2s0
 ```
-Baixar e depois compilar: 
+Download and compile: 
 
 ```sh
 $ git clone https://github.com/clearpathrobotics/LMS1xx
 ```	
-Para rodar: 
+To run: 
 ```sh
 $ rosrun lms1xx LMS1xx_node _host:=192.168.0.1
 ```
