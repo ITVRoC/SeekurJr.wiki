@@ -97,13 +97,14 @@ This package generates the transformed map → odom, which, with the previously 
 **Obs**: To verify in real time all navigation parameters configured in the move_base, you can use the command "rosrun rqt_reconfigure rqt_reconfigure". Through this tool it is possible to more quickly verify the impact of each parameter on the performance of the robot. 
 
 
-## SCHUNK ARM
+## SCHUNK ARM (Available for seekur 12.04)
 
 To move the SCHUNK arm you should first check if the doors (8 and 29) of the arm have been activated. To activate the ports:
 
 ```sh
    $ seekurPower -8 reset -29 reset
 ```
+For seekur 16.04, see [Schunk arm](https://github.com/ITVRoC/SeekurJr/wiki/Schunk-arm).
 
 ```sh
    $ roslaunch schunk_bringup lwa4p_solo.launch
@@ -119,7 +120,7 @@ To move the SCHUNK arm you should first check if the doors (8 and 29) of the arm
 
 **Obs**: In addition to triggering the arm via ROS it is possible to trigger it directly through the IPA_CANOPEN library located in the schunk_robots package folder. In the ipa_canopen / ipa_canopen_core / bin folder there are executable files that allow you to move and calibrate the arm nodes. Among the necessary parameters it is worth mentioning that the arm is located in / dev / pcan33 and that the communication works only with the PeakCan converter.
 
-## MOVEIT
+## MOVEIT (Available for seekur 12.04)
 
 **Obs**: To execute the moveit first you need to run the driver / controller arm and activate the joints of the handler through the init all command on the dashboard.
 
@@ -185,7 +186,7 @@ Then you must start the Aria interface node:
 
 
 ```sh
-   $ rosrun pan_tilt_zoom ptz_commander_node
+   $ rosrun pan_tilt_zoom ptz_control.launch
 ```
 
 **Description**: This node uses the ARIA interface to send pan, tilt, and zoom commands to the camera. The node subscribes to the topic '/ ptz_goal' and when a message arrives at the topic, it calls a callback that sends the command direct to Aria, controlling the PTZ. It also allows you to use the keyboard to move the camera. However using this method, no messages will be published in the topic. Commands are sent directly to the serial port.
@@ -209,7 +210,8 @@ MIN_ZOOM = 0 - minimum value for zoom.
 
 MAX_ZOOM = 32767 - maximum value for zoom.
 
-## CAMERA STEREO (MOBILE_RANGER)
+## CAMERA STEREO (MOBILE_RANGER) (Available for seekur 12.04)
+
 
 The MobileRanger stereo camera has its own nDepth processing card whose eagle driver creates a device in the / dev / eagle0 directory.
 A "mobile_ranger" package was created that uses a code based on the OPENCV library that came with the factory SEEKUR JR.
@@ -226,7 +228,7 @@ A "mobile_ranger" package was created that uses a code based on the OPENCV libra
 **Description**: Based on the opencv_simple_color_mouse code and the fast_ellipse_detector ellipsis detection code. This node in addition to publishing the topics of the previous node, it publishes the coordinates and depth of the image in the center of the detected circle or ellipse. The depth and coordinates are calculated through a moving average with a 5-value buffer. Average values ​​are published in the / depth topic.
 
 
-## GPS
+## GPS (Available for seekur 12.04)
 
 Initially you should release power to the GPS through port 6 of the SEEKUR JR. through the command:
 
