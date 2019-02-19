@@ -13,7 +13,7 @@ $ sudo apt install traceroute
 
 ```sh
 $ sudo vim /etc/hosts
-	127.0.0.1       localhost
+        127.0.0.1       localhost
 	127.0.1.1       onboardpc
         127.0.1.1       seekurjr-robot
 ```
@@ -43,8 +43,57 @@ $ sudo apt-get update
 $ sudo apt-get install sublime-text
 
 ```
+### Install VNC x11 (Compatible with rviz):
 
-### Install VNC:
+Installation:
+
+```sh
+$ sudo apt-get update
+$ sudo apt-get install x11vnc
+```
+Set password:
+```sh
+$ x11vnc -storepasswd 
+
+Enter VNC password: seekurjr
+Verify password: seekurjr  
+Write password to /home/seekurjr/.vnc/passwd?  [y]/n y
+Password written to: /home/seekurjr/.vnc/passwd
+```
+
+Start X11VNC Server:
+
+```sh
+$ sudo x11vnc -auth guess -forever -loop -noxdamage -repeat -rfbauth /home/rahul/.vnc/passwd -rfbport 5900 -shared
+```
+
+The VNC server will start on default port 5900. In case the port 5900 is busy with some other service, it will automatically select the next available port like 5901.
+
+Setup AutoStart on Boot:
+```sh
+$ sudo vim /etc/systemd/system/x11vnc.service
+
+        [Unit]
+        Description=x11vnc remote desktop server
+        After=multi-user.target
+
+        [Service]
+        Type=simple
+        ExecStart=/usr/bin/x11vnc -auth guess -forever -loop -noxdamage -repeat -rfbauth /home/seekurjr/.vnc/passwd -rfbport 5900 -shared
+
+        Restart=on-failure
+
+        [Install]
+        WantedBy=multi-user.target
+ 
+```
+```sh
+$ sudo systemctl daemon-reload
+$ sudo systemctl start x11vnc
+$ sudo systemctl status x11vnc
+
+```
+### Install VNCserver (Not compatible with rviz):
 
 Installation:
 
@@ -54,6 +103,7 @@ $ sudo apt install xfce4 xfce4-goodies tightvncserver
 $ vncserver
     password:seekurjr
 ```
+if it’s worked sudo systemctl enable x11vnc.service
 VNC Server configuration :
 
 ```sh
@@ -95,6 +145,9 @@ $ sudo systemctl start vncserver@1
 ##Para verificar se o server está rodando:
 $ sudo systemctl status vncserver@1
 ```
+** OBS: ** To disable a specific vnc, use systemctl deactivate and stop.
+
+
 ### Preparing the network:
 
 ```sh
