@@ -64,7 +64,7 @@ Password written to: /home/seekurjr/.vnc/passwd
 Start X11VNC Server:
 
 ```sh
-$ sudo x11vnc -auth guess -forever -loop -noxdamage -repeat -rfbauth /home/rahul/.vnc/passwd -rfbport 5900 -shared
+$ sudo x11vnc -auth guess -forever -loop -noxdamage -repeat -rfbauth /home/seekurjr/.vnc/passwd -rfbport 5900 -shared
 ```
 
 The VNC server will start on default port 5900. In case the port 5900 is busy with some other service, it will automatically select the next available port like 5901.
