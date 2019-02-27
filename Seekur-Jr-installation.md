@@ -277,29 +277,44 @@ $ sudo vim /var/lib/setserial/autoserial.conf
 	/dev/ttyS2 uart 16550A port 0x03e8 irq 7 baud_base 115200 spd_normal skip_test
 	/dev/ttyS3 uart 16550A port 0x02e8 irq 5 baud_base 115200 spd_normal skip_test
 ```
+## Aria
+
+There are two options to install Aria: 
+
+- Aria (configured for the ITV Seekurjr) **RECOMMENDED**
+
+This package contain all necessaries libraries for Seekur Jr, including ArVideo and ArNetworking.
+
+- AriaCoda
+
+ARIA library for use with Pioneer-compatible mobile robots. Several changes have occurred and may occur in this package (due to non-maintenance of the ARIA package by Adept Robots .inc.).
+
+### Install Aria (configured for the ITV Seekurjr):
+
+Download libaria_2.9.4.1+ubuntu16~itvroc_amd64.deb avaliable in [ARIA ITV](https://github.com/ITVRoC/SeekurJr/blob/master/Seekur_16.04/Downloads/libaria_2.9.4.1%2Bubuntu16%7Eitvroc_amd64.deb)
+
+```sh
+$ sudo dpkg -i libaria_2.9.4.1+ubuntu16~itvroc_amd64.deb
+```
+
+
 ### Install AriaCoda:
 
 ```sh
 $ git clone https://github.com/reedhedges/AriaCoda
 $ cd AriaCoda
-## Caso precise remover as linhas relacionadas ao csharp:
-## $ vim Makefile
 $ make
 $ make examples
 $ sudo make install
 $ sudo vim /etc/ld.so.conf.d/aria-coda.conf
 
 	/usr/local/Aria/lib
-
-$ sudo ldconfig
-$ sudo ln -s /usr/local/Aria/examples/seekurPower /usr/bin/
 ```
-
 
 
 ### Preparing Aria configurations:
 	
-Replace the contents of the file below with the following file: [seekurjr.p](https://github.com/ITVRoC/SeekurJr/blob/master/seekurjr.p)
+Replace the contents of the file below with the following file: [seekurjr.p](https://github.com/ITVRoC/SeekurJr/blob/master/Seekur_16.04/Downloads/seekurjr.p)
 ```sh
 $ sudo vim /usr/local/Aria/params/seekurjr.p 
 ```
@@ -307,6 +322,13 @@ $ sudo vim /usr/local/Aria/params/seekurjr.p
 Permission to access the ports ttySx:
 ```sh
 $ sudo adduser seekurjr dialout 
+```
+
+Add seekurPower to path:
+
+```sh
+$ sudo ln -s /usr/local/Aria/examples/seekurPower /usr/bin/
+$ sudo ldconfig
 ```
 
 ### Install java:
@@ -324,8 +346,6 @@ http://robots.mobilerobots.com/BaseArnl/download/current/ (Site unavailable)
 Use the following links to download and install Aria and ARNL:
 
 [ARNL install packages](https://github.com/ITVRoC/SeekurJr/tree/master/Seekur_16.04/Downloads/Arnl)
-
-[ARIA ITV .deb](https://github.com/ITVRoC/SeekurJr/blob/master/Seekur_16.04/Downloads/libaria_2.9.4.1%2Bubuntu16%7Eitvroc_amd64.deb)
 
 Packages [Ros-arnl](https://github.com/MobileRobots/ros-arnl)  GitHub:
 
