@@ -228,20 +228,31 @@ A "mobile_ranger" package was created that uses a code based on the OPENCV libra
 **Description**: Based on the opencv_simple_color_mouse code and the fast_ellipse_detector ellipsis detection code. This node in addition to publishing the topics of the previous node, it publishes the coordinates and depth of the image in the center of the detected circle or ellipse. The depth and coordinates are calculated through a moving average with a 5-value buffer. Average values ​​are published in the / depth topic.
 
 
-## GPS (Available for seekur 12.04)
+## GPS (Available for seekur 16.04)
 
-Initially you should release power to the GPS through port 6 of the SEEKUR JR. through the command:
+Release power to the GPS through port 6 of the SEEKUR JR. through the command:
 
 ```sh
    $ seekurPower -6 reset
 ```
-Para executar o nó do GPS, utiliza-se o comando:
+The nmea_navsat_driver replaces nmea_gps_driver to reduce naming conflicts and use new common parsing+driver backend. 
+
+ To start outputting GPS data onto ROS topics:
 
 ```sh
-   $ rosrun nmea_gps_driver nmea_gps_driver_py
+   $ rosrun nmea_navsat_driver nmea_serial_driver _port:=/dev/ttyS1 _baud:=38400
 ```
 
-**Description**: This node publishes topics such as position (/ fix), speed (/ vel), and GPS reference time (/ time_reference).
+**Description**: This node publishes topics such as position (/fix), speed (/vel), and GPS reference time (/time_reference).
 
-**Obs**: The GPS needs a minimum of satellites to calculate its position. Inside the ITV lab this number is not reached and GPS does not return correct values. GPS has an application for windows (Agremote) that generates a diagnosis in more detail.
+## GPS (Available for seekur 12.04)
+
+To execute the node:
+
+```sh
+   $ rosrun nmea_gps_driver nmea_gps_driver.py
+```
+
+**Obs**: The GPS needs a minimum of satellites to calculate its position. Inside the ITV lab this number is not reached and GPS does not return correct values. GPS has an application for windows (AgRemote) that generates a diagnosis in more detail. For more information about the GPS configuration see [Seekur hardware - GPS](https://github.com/ITVRoC/SeekurJr/wiki/Seekur-Hardware)
+
 
