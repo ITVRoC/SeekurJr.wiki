@@ -357,6 +357,14 @@ Package [Rosaria](https://github.com/MobileRobots/rosaria)  GitHub:
 ```sh
 git clone https://github.com/MobileRobots/rosaria.git
 ```
+
+**OBS:** It is necessary to comment two lines in the package.xml file of the Rosaria package so that rosdep does not try to install two conflicting libraries (libaria-dev and libaria2v5) with itv's Aria.
+
+Comment the following lines:
+
+`<build_depend>libraria</build_depend>`
+`<run_depend>libraria</run_depend>`
+
 ### Permission to access esd_can2 driver in modules to always start:
 
 ```sh
@@ -385,3 +393,22 @@ To run:
 ```sh
 $ rosrun lms1xx LMS1xx_node _host:=192.168.0.1
 ```
+
+### Trimble GPS
+
+Configure the port B off the GPS by following this guide: [Seekur hardware - GPS configuration.](https://github.com/ITVRoC/SeekurJr/wiki/Seekur-Hardware)
+
+Package and libs:
+
+Download the package:
+```sh
+$ git clone https://github.com/ros-drivers/nmea_navsat_driver.git -b kinetic-devel
+```
+
+Required libraries:
+
+```sh
+$ sudo apt-get install ros-kinetic-nmea-navsat-msg 
+$ sudo apt-get install ros-kinetic-nmea-navsat-driver 
+```
+
