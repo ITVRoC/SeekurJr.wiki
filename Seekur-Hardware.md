@@ -52,3 +52,32 @@ The yellow and red lights will flash rapidly at 5Hz if the SICK LMS200 has an in
 **GPS**
 
 The Global Positioning System (GPS) is the Trimble AG-372 model. The device communicates through the NMEA protocol. The receiver is configured by MobileRobots to send NMEA data through its "B" port, which is connected to the on-board computer of the SEEKUR JR. Port "A" can be used to communicate with AG-Remote, a Windows-only software used for GPS data configuration and viewing. In SEEKUR JR, GPS power and communication come together in a single connector.
+
+Port configuration:
+
+Port B must be configured for NMEA output. For use with ARIA and MOGS, at least the following NMEA messages must be enabled: GGA, GSA, GST, GSV, RMC, MSS. For possible future use, you can also enable GLL and GRS.
+
+    Click > until you reach Port B Config
+    Click V once to reach Port B In/Out
+        Click > to select input (I) protocol. Use V or ^ to change to TSIP.
+        Click > to select input speed. Use V or ^ to change to 38k4
+        Click > 4 times to select output (*O*) protocol. Use V or ^ to change to NMEA
+        Click > to select output speed. Use V or ^ to change to 38k4.
+        Configure the first sentence in the second line to "8N1".
+        Click enter to save 
+    Click V 2 times to reach NMEA1
+        Use > and < to select each message and use ^ or V to activate all of them. (upper case is active, lower case is inactive). Activate each of the messages on this screen, they should all be upper case: GGA GLL GRS GSA GST GSV
+        Click enter to save. 
+    Click V to reach NMEA2
+        Use > and < to select the following messages and activate them (deactivate any others if active): RMC.
+        Click enter to save 
+    Click V to reach NMEA3
+        Use > and < to select the following messages and activate them (leave others inactive): MSS
+        Click enter to save 
+    Click V once to reach NMEA out rate.
+        Click > to select setting and use ^ and V to change to ASAP, and enter to save (if not already set to ASAP). 
+    Press ESC until main screen is reached. 
+
+The receiver is normally configured by MobileRobots to use the NMEA protocol on its Port "B". If you connect to Port "B" using AgRemote, this setting will be reset to the proprietary Trimble protocol. To avoid this, use Port "A" with AgRemote. If you do use Port "B" with AgRemote, the last step before closing AgRemote should be to enter Configuration, then Port B Config, then change "O" to "NMEA". 
+
+If you bring the robot outside, you should see the status on the main AgRemote screen indicate when it acquires a fix, and what kind (GPS, DGPS). DGPS or Omnistar can take several minutes (10-20) especially for the first fix. The LED on the GPS will change to indicate fix type. See the GPS receiver manual for details. 
