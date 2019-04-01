@@ -412,3 +412,35 @@ $ sudo apt-get install ros-kinetic-nmea-navsat-msg
 $ sudo apt-get install ros-kinetic-nmea-navsat-driver 
 ```
 
+### Can setup script
+```sh
+$ cd ~/Documents/
+$ sudo vim can_setup
+      
+       #!/bin/bash
+       ### CAN-USB Initialization script 
+       ### Set the bitrate to 500k. This has to be done while the interface is down, so first turn it down, set the bitrate value, then turn it up again
+       
+       echo Setting can down...
+       sudo ip link set dev can0 down
+       sleep 1s
+
+       echo Adjusting can bitrate...
+       sudo ip link set can0 type can bitrate 500000
+       sleep 1s
+
+       echo Setting can up...
+       sudo ip link set dev can0 up
+       sleep 1s
+
+       ### Set the txqueue length to be between (15-20)
+       echo Configuring the length of the transmit queue...
+       sudo ifconfig can0 txqueuelen 20
+```
+
+Setting permission and add to the path:
+
+```sh
+$ sudo chmod +x can_setup
+$ sudo ln -s ~/Documents/can_setup /usr/bin/
+```
