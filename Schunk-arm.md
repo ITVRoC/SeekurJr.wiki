@@ -57,7 +57,8 @@ sudo vim /etc/modules
 Required CAN / USB Settings
 ** OBS: ** Settings must be performed before packages are initialized:
 ```sh 
-$ can_setup
+$ can_setup can0 #To configure the Schunk arm
+$ can_setup can1 #To configure the Force Torque sensor
 ```
 
 or
