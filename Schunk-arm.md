@@ -56,6 +56,12 @@ sudo vim /etc/modules
 ```
 Required CAN / USB Settings
 ** OBS: ** Settings must be performed before packages are initialized:
+```sh 
+$ can_setup
+```
+
+or
+
 
 ```sh 
 $ sudo ip link set dev can0 down
