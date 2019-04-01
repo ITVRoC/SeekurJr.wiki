@@ -422,20 +422,20 @@ $ sudo vim can_setup
        ### Set the bitrate to 500k. This has to be done while the interface is down, so first turn it down, set the bitrate value, then turn it up again
        
        echo Setting can down...
-       sudo ip link set dev can0 down
+       sudo ip link set dev $1 down
        sleep 1s
 
        echo Adjusting can bitrate...
-       sudo ip link set can0 type can bitrate 500000
+       sudo ip link set $1 type can bitrate 500000
        sleep 1s
 
        echo Setting can up...
-       sudo ip link set dev can0 up
+       sudo ip link set dev $1 up
        sleep 1s
 
        ### Set the txqueue length to be between (15-20)
        echo Configuring the length of the transmit queue...
-       sudo ifconfig can0 txqueuelen 20
+       sudo ifconfig $1 txqueuelen 20
 ```
 
 Setting permission and add to the path:
