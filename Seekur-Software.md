@@ -154,6 +154,65 @@ The moveit_interface must be run after demo.launch. This package was created to 
 
 **Description**: This knot was created to integrate the platform navigation system, the identification of holes and the manipulation of the schunk arm. When executed this node is waiting for a signal from the move_base that the navigation was completed successfully. After the positive sign of navigation the executed algorithm is similar to the one of the previous node.
 
+## SCHUNK ARM (Available for seekur 16.04)
+
+Required CAN / USB Settings
+** OBS: ** Settings must be performed before packages are initialized:
+```sh 
+$ can_setup can0 #To configure the Schunk arm
+$ can_setup can1 #To configure the Force Torque sensor
+```
+
+or
+
+
+```sh 
+$ sudo ip link set dev can0 down
+$ sudo ip link set can0 type can bitrate 500000
+$ sudo ip link set dev can0 up
+$ sudo ifconfig can0 txqueuelen 20
+```
+Packages use port can0 as default.
+
+## Initializing the Schunk arm 
+ 
+First launch to be used, for arm control
+
+```sh
+roslaunch schunk_lwa4p robot.launch
+```
+Starting the service of initialization :
+
+```sh
+rosservice call /arm/driver/init
+```
+The following message should be displayed:
+
+
+```sh
+success: True 
+message: ''
+```
+### Package to move the arm
+
+```sh
+roslaunch lwa4p_movit_config demo.launch
+```
+
+*OBS:*
+To use the arm on a remote computer, you must have the [LWA4P Moveit package](https://github.com/ITVRoC/SeekurJr/tree/master/Seekur_16.04/Pacotes/lwa4p_moveit_config) and [Schunk robots package](https://github.com/ITVRoC/SeekurJr/tree/master/Seekur_16.04/Pacotes/schunk_robots) in the remote computer.
+
+Run the can configuration, robot.launch and the service on Seekur, and then, run the moveit launch on the remote computer:
+
+```sh
+roslaunch lwa4p_movit_config rviz_remote.launch 
+```
+
+
+ If the arm simulation is in a different position from the actual arm position, simply uncheck and check the MotionPlanning topic in Rviz:
+
+![Uncheck and check the MotionPlannig box](https://user-images.githubusercontent.com/44469467/51626238-37fc2300-1f26-11e9-9119-beae1635bbff.png)
+
 ## CAMERA PTZ
 
 Before running the PTZ node it is necessary to configure v4l2 for the NTSC format, through the command:
