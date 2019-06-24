@@ -196,6 +196,23 @@ roslaunch lwa4p_movit_config rviz_remote.launch
 
 ![Uncheck and check the MotionPlannig box](https://user-images.githubusercontent.com/44469467/51626238-37fc2300-1f26-11e9-9119-beae1635bbff.png)
 
+## FORCE TORQUE SENSOR - FTS-LWA
+
+To use the force torque sensor it is necessary to read a calibration file located on src folder. The file is added by a parameter when running the node, so it is necessary to add the path, as seen below:
+
+```sh
+    $ rosrun fts_lwa force_sensor _private_param_name:=$(rospack find fts_lwa)/src/force_sensor_calib.dat
+```
+
+To view the force and torque graphs, use the launch:
+
+```sh
+    $ roslaunch fts_lwa force_torque_plot.launch
+```
+
+For more information about the package, see [Force Torque Sensor - Seekur Jr](https://github.com/ITVRoC/SeekurJr/new/master/Seekur_16.04/Pacotes/fts_lwa)
+
+
 ## CAMERA PTZ
 
 Before running the PTZ node it is necessary to configure v4l2 for the NTSC format, through the command:
