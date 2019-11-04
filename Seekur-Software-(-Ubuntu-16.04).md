@@ -245,7 +245,7 @@ Then you must start the Aria interface node:
 
 
 ```sh
-   $ rosrun pan_tilt_zoom ptz_control.launch
+   $ roslaunch pan_tilt_zoom ptz_control.launch
 ```
 
 **Description**: This node uses the ARIA interface to send pan, tilt, and zoom commands to the camera. The node subscribes to the topic '/ ptz_goal' and when a message arrives at the topic, it calls a callback that sends the command direct to Aria, controlling the PTZ. It also allows you to use the keyboard to move the camera. However using this method, no messages will be published in the topic. Commands are sent directly to the serial port.
